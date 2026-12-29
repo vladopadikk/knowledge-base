@@ -1,0 +1,72 @@
+@startuml
+skinparam actorStyle awesome
+skinparam ranksep 110
+
+actor "Читатель" as Reader
+actor "Контент-менеджер" as Editor
+actor "Администратор" as Admin
+actor "Keycloak" as SSO
+
+rectangle "База знаний" {
+  (Вход через корпоративную\nучетную запись) as Login
+  (Поиск статей по заголовку) as Search
+  (Навигация по пространствам) as Browse
+  (Получение уведомлений об обновлении\nкритически важных статей) as Notify
+  (Переход по гиперссылкам) as Follow
+  (Просмотр информации\nоб авторе и редакторе) as Info
+  (Просмотр статьи) as View
+  (Экспорт статьи) as Export
+  (Просмотр версий статьи) as History
+
+  (Восстановление версии статьи) as Restore
+  (Создание и публикация статьи) as Publish
+  (Редактирование статьи) as Edit
+  (Изменение положения статьи\nв иерархии) as Move
+  (Добавление вложений) as Attach
+  (Добавление гиперссылок) as Link
+  (Установка признака\nкритичности) as Flag
+
+  (Удаление статьи) as Delete
+  (Создание пространства) as CreateSpace
+  (Редактирование пространства) as EditSpace
+  (Удаление пространства) as DeleteSpace
+  (Изменение роли\nпользователя) as Roles
+}
+
+left to right direction
+
+SSO -[hidden]> Reader
+Reader <|- Editor
+Editor <|- Admin
+
+SSO --> Login
+Reader --> Login
+Reader --> Search
+Reader --> Browse
+Reader --> Notify
+Reader --> View
+
+View <.. Follow : extend
+View <.. Info : extend
+View <.. Export : extend
+View <.. History : extend
+
+Editor --> Restore
+Editor --> Publish
+Editor --> Edit
+Editor --> Move
+Restore ..> History : include
+
+Publish <.. Attach : extend
+Publish <.. Link : extend
+Publish <.. Flag : extend
+Edit <.. Attach : extend
+Edit <.. Link : extend
+Edit <.. Flag : extend
+
+Admin --> Delete
+Admin --> CreateSpace
+Admin --> EditSpace
+Admin --> DeleteSpace
+Admin --> Roles
+@enduml
