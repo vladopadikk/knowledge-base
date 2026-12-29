@@ -33,7 +33,7 @@
 | UC-01. Публикация статьи | Основной сценарий, альтернативные и исключительные потоки | [Открыть сценарий](docs/use-cases/UC-01-article-publication.md) |
 | UC-02. Откат версии статьи | Выбор и восстановление предыдущей версии с сохранением истории изменений | [Открыть сценарий](docs/use-cases/UC-02-article-version-rollback.md) |
 | UC-03. Поиск регламента оператором первой линии | Поиск по заголовку или через дерево статей в пространстве, открытие актуального регламента | [Открыть сценарий](docs/use-cases/UC-03-article-search.md) |
-| BPMN. Создание и публикация статьи | Действия контент-менеджера и проверки в базе знаний | [Схема](docs/diagrams/bpmn/article-publication.webp) · [Модель BPMN](docs/diagrams/bpmn/article-publication.bpmn) |
+| BPMN. Создание и публикация статьи | Действия контент-менеджера и проверки в базе знаний | [Схема](docs/diagrams/bpmn/article-publication.webp) |
 | UML. Диаграмма вариантов использования | Роли пользователей, функции базы знаний и участие Keycloak | [Схема](docs/diagrams/uml/knowledge-base-use-cases.png) · [Исходник PlantUML](docs/diagrams/uml/knowledge-base-use-cases.puml) |
 
 ## Проблемы текущего процесса
